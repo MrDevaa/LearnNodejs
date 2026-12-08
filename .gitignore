@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.db
+*.log
+tmp/
+03-process-cli/projet/todos.json
+09-http-serveur/projet/tmp-notes.json
+14-crypto/projet/coffre.json
