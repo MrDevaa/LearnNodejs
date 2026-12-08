@@ -1,0 +1,23 @@
+{
+  "name": "module-22-fastify",
+  "version": "1.0.0",
+  "description": "Apprendre Fastify 5",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "projet": "node projet/src/server.js",
+    "projet:dev": "node --watch projet/src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/swagger": "^9.9.6",
+    "@fastify/swagger-ui": "^6.1.5",
+    "fastify": "^5.12.8",
+    "fastify-plugin": "^6.0.1"
+  }
+}
