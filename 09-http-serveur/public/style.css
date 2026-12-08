@@ -1,0 +1,29 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #f4f6f8;
+  color: #1f2933;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+main {
+  background: white;
+  padding: 2rem 3rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 0.08);
+  max-width: 560px;
+}
+
+h1 { color: #3c873a; }
+
+button {
+  background: #3c873a;
+  color: white;
+  border: 0;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}

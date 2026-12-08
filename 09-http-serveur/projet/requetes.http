@@ -1,0 +1,44 @@
+### Fichier pour l'extension VS Code "REST Client" (ou IntelliJ HTTP Client)
+### Clique sur "Send Request" au-dessus de chaque requête.
+
+@base = http://localhost:3000/api
+
+### Lister les notes
+GET {{base}}/notes
+
+### Rechercher
+GET {{base}}/notes?q=node
+
+### Créer une note
+# @name creation
+POST {{base}}/notes
+Content-Type: application/json
+
+{
+  "titre": "Apprendre Node.js",
+  "contenu": "Finir le module HTTP"
+}
+
+### Lire la note créée
+GET {{base}}/notes/{{creation.response.body.id}}
+
+### Modifier
+PUT {{base}}/notes/{{creation.response.body.id}}
+Content-Type: application/json
+
+{
+  "titre": "Apprendre Node.js (modifié)",
+  "contenu": "Module HTTP terminé ✅"
+}
+
+### Supprimer
+DELETE {{base}}/notes/{{creation.response.body.id}}
+
+### Erreur 400 : titre manquant
+POST {{base}}/notes
+Content-Type: application/json
+
+{ "contenu": "sans titre" }
+
+### Erreur 405 : méthode non autorisée
+PATCH {{base}}/notes

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes notes – API Node.js native</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #1f2933; }
+    h1 { color: #3c873a; }
+    form { display: grid; gap: .5rem; margin-bottom: 1.5rem; }
+    input, textarea, button { font: inherit; padding: .5rem; border: 1px solid #cbd2d9; border-radius: 6px; }
+    button { background: #3c873a; color: white; border: 0; cursor: pointer; }
+    .note { border: 1px solid #e4e7eb; border-radius: 8px; padding: .75rem 1rem; margin-bottom: .75rem; }
+    .note h3 { margin: 0 0 .25rem; }
+    .note small { color: #7b8794; }
+    .note button { background: #d64545; float: right; padding: .25rem .6rem; }
+  </style>
+</head>
+<body>
+  <h1>📝 Mes notes</h1>
+  <form id="formulaire">
+    <input name="titre" placeholder="Titre" required maxlength="100">
+    <textarea name="contenu" placeholder="Contenu" rows="3"></textarea>
+    <button>Ajouter</button>
+  </form>
+  <div id="notes"></div>
+
+  <script type="module">
+    const conteneur = document.getElementById('notes');
+
+    async function afficher() {
+      const notes = await (await fetch('/api/notes')).json();
+      conteneur.replaceChildren(...notes.map((n) => {
+        const div = document.createElement('div');
+        div.className = 'note';
+        div.innerHTML = `<button data-id="${n.id}">Supprimer</button><h3></h3><p></p><small></small>`;
+        div.querySelector('h3').textContent = n.titre;      // textContent = pas de XSS
+        div.querySelector('p').textContent = n.contenu;
+        div.querySelector('small').textContent = new Date(n.creeLe).toLocaleString('fr-FR');
+        return div;
+      }));
+    }
+
+    document.getElementById('formulaire').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const donnees = Object.fromEntries(new FormData(e.target));
+      const rep = await fetch('/api/notes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(donnees),
+      });
+      if (!rep.ok) return alert((await rep.json()).erreur);
+      e.target.reset();
+      afficher();
+    });
+
+    conteneur.addEventListener('click', async (e) => {
+      if (!e.target.dataset.id) return;
+      await fetch(`/api/notes/${e.target.dataset.id}`, { method: 'DELETE' });
+      afficher();
+    });
+
+    afficher();
+  </script>
+</body>
+</html>
