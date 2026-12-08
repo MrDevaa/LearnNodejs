@@ -1,0 +1,59 @@
+### API Tâches v2 – extension VS Code "REST Client"
+### Démarrer : cd 25-projet-final-v2 && npm run dev   (doc : http://localhost:3000/docs)
+
+@base = http://localhost:3000/api
+
+### Inscription
+POST {{base}}/auth/inscription
+Content-Type: application/json
+
+{ "email": "ana@exemple.fr", "nom": "Ana", "motDePasse": "motdepasse123" }
+
+### Connexion (le jeton est réutilisé ci-dessous)
+# @name connexion
+POST {{base}}/auth/connexion
+Content-Type: application/json
+
+{ "email": "ana@exemple.fr", "motDePasse": "motdepasse123" }
+
+###
+@jeton = {{connexion.response.body.jeton}}
+
+### Mon profil
+GET {{base}}/auth/moi
+Authorization: Bearer {{jeton}}
+
+### Créer une tâche
+# @name creation
+POST {{base}}/taches
+Authorization: Bearer {{jeton}}
+Content-Type: application/json
+
+{ "titre": "Finir le module 25", "priorite": "HAUTE", "echeance": "2027-01-15T18:00:00Z" }
+
+### Lister (tri par priorité)
+GET {{base}}/taches?tri=priorite&ordre=desc
+Authorization: Bearer {{jeton}}
+
+### Démarrer
+POST {{base}}/taches/{{creation.response.body.id}}/demarrer
+Authorization: Bearer {{jeton}}
+
+### Modifier
+PATCH {{base}}/taches/{{creation.response.body.id}}
+Authorization: Bearer {{jeton}}
+Content-Type: application/json
+
+{ "description": "Relire les exemples Fastify" }
+
+### Terminer
+POST {{base}}/taches/{{creation.response.body.id}}/terminer
+Authorization: Bearer {{jeton}}
+
+### Statistiques
+GET {{base}}/taches/statistiques
+Authorization: Bearer {{jeton}}
+
+### Supprimer
+DELETE {{base}}/taches/{{creation.response.body.id}}
+Authorization: Bearer {{jeton}}
