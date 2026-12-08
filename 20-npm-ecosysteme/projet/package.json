@@ -1,0 +1,31 @@
+{
+  "name": "bonjour-cli",
+  "version": "1.0.0",
+  "description": "Exemple de paquet npm : une bibliothèque + une commande en ligne de commande",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./formats": "./src/formats.js"
+  },
+  "bin": {
+    "bonjour-cli": "./bin/bonjour.js"
+  },
+  "files": [
+    "src",
+    "bin"
+  ],
+  "scripts": {
+    "start": "node bin/bonjour.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "exemple",
+    "cli",
+    "apprentissage"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  }
+}
