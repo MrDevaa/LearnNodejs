@@ -1,0 +1,20 @@
+{
+  "name": "module-24-bases-de-donnees",
+  "version": "1.0.0",
+  "description": "Bases de données avec un ORM : Drizzle",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "drizzle-orm": "^0.45.4"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11"
+  }
+}
