@@ -1,0 +1,43 @@
+### API Produits (Express) – extension VS Code "REST Client"
+### Démarrer : cd 21-express && npm run projet
+
+@base = http://localhost:3000/api/produits
+
+### Lister (filtres + tri + pagination)
+GET {{base}}?categorie=informatique&tri=prix&ordre=desc&page=1&taille=5
+
+### En stock uniquement, moins de 40 €
+GET {{base}}?enStock=true&prixMax=40
+
+### Statistiques
+GET {{base}}/statistiques
+
+### Créer
+# @name creation
+POST {{base}}
+Content-Type: application/json
+
+{
+  "nom": "Écran 27 pouces",
+  "prix": 249,
+  "categorie": "informatique",
+  "stock": 4
+}
+
+### Lire
+GET {{base}}/{{creation.response.body.id}}
+
+### Modifier partiellement
+PATCH {{base}}/{{creation.response.body.id}}
+Content-Type: application/json
+
+{ "prix": 229 }
+
+### Supprimer
+DELETE {{base}}/{{creation.response.body.id}}
+
+### Erreur 400
+POST {{base}}
+Content-Type: application/json
+
+{ "nom": "X", "prix": -1, "categorie": "voitures" }

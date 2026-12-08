@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servi par express.static</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 3rem auto; color: #1f2933; }
+    h1 { color: #3c873a; }
+    code { background: #f0f4f8; padding: 0.1rem 0.3rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Page statique servie par Express</h1>
+  <p>Une seule ligne suffit : <code>app.use(express.static('public'))</code>.</p>
+  <p>Au module 09, il avait fallu une quarantaine de lignes pour faire la même chose.</p>
+  <p id="info">Chargement de /api/info…</p>
+  <!-- Script externe : helmet interdit les scripts écrits directement dans la page (CSP) -->
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
