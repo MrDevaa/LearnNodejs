@@ -1,0 +1,103 @@
+### API Tâches – à utiliser avec l'extension VS Code "REST Client" (ou IntelliJ HTTP Client)
+### Démarre d'abord le serveur : npm run projet
+
+@base = http://localhost:3000/api
+
+### Santé
+GET {{base}}/sante
+
+### 1. Inscription
+POST {{base}}/auth/inscription
+Content-Type: application/json
+
+{
+  "email": "ana@exemple.com",
+  "nom": "Ana",
+  "motDePasse": "MotDePasse123"
+}
+
+### 2. Connexion (le jeton est réutilisé automatiquement ci-dessous)
+# @name connexion
+POST {{base}}/auth/connexion
+Content-Type: application/json
+
+{
+  "email": "ana@exemple.com",
+  "motDePasse": "MotDePasse123"
+}
+
+@jeton = {{connexion.response.body.jeton}}
+
+### Mon profil
+GET {{base}}/auth/moi
+Authorization: Bearer {{jeton}}
+
+### 3. Créer une tâche
+# @name creation
+POST {{base}}/taches
+Authorization: Bearer {{jeton}}
+Content-Type: application/json
+
+{
+  "titre": "Terminer le cours Node.js",
+  "description": "Modules 16 à 19 : POO et architecture",
+  "priorite": "HAUTE",
+  "echeance": "2027-01-31"
+}
+
+@id = {{creation.response.body.id}}
+
+### Lister (filtres, tri, pagination)
+GET {{base}}/taches?tri=priorite&ordre=desc&page=1&taille=10
+Authorization: Bearer {{jeton}}
+
+### Rechercher
+GET {{base}}/taches?q=node&statut=A_FAIRE
+Authorization: Bearer {{jeton}}
+
+### Lire une tâche
+GET {{base}}/taches/{{id}}
+Authorization: Bearer {{jeton}}
+
+### Modifier partiellement
+PATCH {{base}}/taches/{{id}}
+Authorization: Bearer {{jeton}}
+Content-Type: application/json
+
+{
+  "priorite": "MOYENNE"
+}
+
+### Démarrer
+POST {{base}}/taches/{{id}}/demarrer
+Authorization: Bearer {{jeton}}
+
+### Terminer
+POST {{base}}/taches/{{id}}/terminer
+Authorization: Bearer {{jeton}}
+
+### Terminer une 2e fois -> 422 (règle métier)
+POST {{base}}/taches/{{id}}/terminer
+Authorization: Bearer {{jeton}}
+
+### Statistiques
+GET {{base}}/taches/statistiques
+Authorization: Bearer {{jeton}}
+
+### Supprimer
+DELETE {{base}}/taches/{{id}}
+Authorization: Bearer {{jeton}}
+
+### Erreur 400 : validation
+POST {{base}}/taches
+Authorization: Bearer {{jeton}}
+Content-Type: application/json
+
+{
+  "titre": "",
+  "priorite": "URGENTISSIME",
+  "echeance": "demain"
+}
+
+### Erreur 401 : sans jeton
+GET {{base}}/taches
